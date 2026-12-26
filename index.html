@@ -25,7 +25,7 @@ main{padding-bottom:max(50px,env(safe-area-inset-bottom))}
 .bus svg{flex:none}.bus input{flex:1;min-width:0;height:100%;border:0;outline:none;background:none;color:var(--luz);font-size:1.05rem;-webkit-appearance:none;appearance:none}.bus input::placeholder{color:#b5b7b3;opacity:1}
 .bus:focus-within{box-shadow:0 0 0 2px var(--ambar)}
 .fil{display:flex;gap:4px 20px;overflow-x:auto;scrollbar-width:none;margin:6px -18px 10px;padding:0 20px}.fil::-webkit-scrollbar{display:none}
-.fil button,.fil select{flex:none;min-height:44px;border:0;background:none;padding:0;color:var(--gris);cursor:pointer}.fil select{-webkit-appearance:none;appearance:none;field-sizing:content;max-width:9em}.fil option{background:#1d2022;color:var(--luz)}
+.fil button,.fil select{flex:none;min-height:44px;border:0;background:none;padding:0;color:var(--gris);cursor:pointer}.fil select{-webkit-appearance:none;appearance:none;field-sizing:content;max-width:12em}.fil option{background:#1d2022;color:var(--luz)}
 .fil [aria-pressed=true],.fil select.on{color:var(--luz);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
 #mesa h2{font:500 1.5rem/1.15 var(--titulo);margin:22px 0 12px}#mesa h2 small{font-size:.95rem;font-weight:400;color:var(--gris);margin-left:10px}
 .tira{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 14px;margin-bottom:34px}
@@ -70,6 +70,7 @@ footer{border-top:1px solid #34383a;margin-top:36px;padding-top:14px;font-size:.
 ::view-transition-group(toma){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
 .cu b,.cu span{overflow-wrap:anywhere}.cu u{text-decoration:none;white-space:nowrap}
+.cab h2 small{font-size:.72em;font-weight:400;color:var(--gris);margin-left:.25em}
 </style><meta name="robots" content="noindex">
 <meta name="theme-color" content="#08090a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Permanencia">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icono.svg"><link rel="apple-touch-icon" href="icono.png">
@@ -89,12 +90,12 @@ for(const p of pelis)for(const g of p.gente){if(!gente.has(g.id))gente.set(g.id,
 const nombres=(p,r)=>[...new Set(p.gente.filter(g=>g.rol===r).map(g=>g.n))],dir=p=>{const d=nombres(p,"Dirección");return d.length>3?"Varios directores":d.join(" y ")},orig=p=>p.orig&&norm(p.orig)!==norm(p.titulo)?p.orig:"",fecha=p=>p.periodo||p.anio,fmt=f=>f==="Blu-ray"?"BD":f;
 const formatos=[...new Set(D.ediciones.map(e=>e.formato))].sort(),est={f:"*"};
 $("fil").innerHTML=[["*","Inicio",""],["","Todas",pelis.length],...formatos.map(f=>[f,f,pelis.filter(p=>p.eds.some(e=>e.formato===f)).length])].map(([v,t,n])=>`<button type="button" data-f="${esc(v)}" aria-pressed="false">${esc(t+" "+n).trim()}</button>`).join("")
- +`<select id="g" aria-label="Género"><option value="">Género</option>${[...new Set(pelis.flatMap(p=>p.generos))].sort((a,b)=>a.localeCompare(b,"es")).map(g=>`<option>${esc(g)}</option>`).join("")}</select><select id="o" aria-label="Orden"><option value="t">Por título</option><option value="n">Más nuevas</option><option value="v">Más viejas</option><option value="d">Más cortas</option></select>`;
+ +`<select id="g" aria-label="Género"><option value="">Género</option>${[...new Set(pelis.flatMap(p=>p.generos))].sort((a,b)=>a.localeCompare(b,"es")).map(g=>`<option value="${esc(g)}">${esc(g)} (${pelis.filter(p=>p.generos.includes(g)).length})</option>`).join("")}</select><select id="o" aria-label="Orden"><option value="t">Por título</option><option value="n">Más nuevas</option><option value="v">Más viejas</option><option value="d">Más cortas</option></select>`;
 const cuadro=(p,pie)=>`<button type="button" class="cu" data-id="${p.id}">${p.poster?`<img src="${p.poster}" alt="" loading="lazy">`:'<i class="velo"></i>'}<b>${esc(p.titulo)}</b>${pie?`<span class="hizo">${esc(pie)}</span>`:""}<span>${esc(fecha(p)+", "+[...new Set(p.eds.map(e=>e.formato))].join(" y ")).replace("Blu-ray","<u>Blu-ray</u>")}</span></button>`;
 // Una hilera por género (con 3 o más), de la más llena a la más corta; lo que no quepa en ninguna va en "Otras".
 function hileras(ps){const gs=[...new Set(ps.flatMap(p=>p.generos))].map(g=>[g,ps.filter(p=>p.generos.includes(g))]).filter(x=>x[1].length>2).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],"es"));
  const ya=new Set(gs.flatMap(x=>x[1])),otras=ps.filter(p=>!ya.has(p));if(otras.length)gs.push(["Otras",otras]);
- return gs.map(([g,l])=>`<div class="cab"><h2>${esc(g)}</h2>${g==="Otras"?"":`<button type="button" data-g="${esc(g)}" aria-label="Ver las ${l.length} de ${esc(g)}">Ver las ${l.length}</button>`}</div><div class="hil">${l.map(p=>cuadro(p)).join("")}</div>`).join("")}
+ return gs.map(([g,l])=>`<div class="cab"><h2>${esc(g)} <small>${l.length}</small></h2>${g==="Otras"?"":`<button type="button" data-g="${esc(g)}" aria-label="Ver las ${l.length} de ${esc(g)}">Ver todas</button>`}</div><div class="hil">${l.map(p=>cuadro(p)).join("")}</div>`).join("")}
 const tira=(ps,pie)=>`<div class="tira">${ps.map(p=>cuadro(p,pie?.(p))).join("")}</div>`;
 const letra=p=>{const n=p.titulo.length,w=Math.max(...p.titulo.split(" ").map(x=>x.length));return n<=9&&w<8?"":n<=22&&w<12?"m":"l"};
 let fun=null;
