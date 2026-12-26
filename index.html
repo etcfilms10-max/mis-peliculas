@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mis películas</title>
+<title>Permanencia voluntaria</title>
 <style>
 [hidden]{display:none!important}
 :root{color-scheme:dark;--sala:#08090a;--luz:#f1f1ee;--medio:#cdceca;--gris:#a5a8a3;--ambar:#eda63c;--titulo:Futura,"Avenir Next","Century Gothic",sans-serif}
@@ -11,10 +11,15 @@ button,input,select{font:inherit;color:inherit}
 main{padding-bottom:max(50px,env(safe-area-inset-bottom))}
 .cartel{position:relative}
 .cartel .her{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;text-align:center}
-.cartel .her img{height:min(66vh,100vw)}
-.marca{position:absolute;z-index:2;top:max(18px,env(safe-area-inset-top));left:20px;margin:0;font:500 1.05rem var(--titulo);text-shadow:0 0 12px #000,0 0 4px #000;pointer-events:none}
-.otra{position:absolute;z-index:2;top:max(8px,env(safe-area-inset-top));right:14px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#1d2022;cursor:pointer}
-.buscando .cartel .her,.buscando .otra{display:none}.buscando .marca{position:static;padding:max(18px,env(safe-area-inset-top)) 20px 14px}
+.cartel .her img{height:min(62vh,96vw)}
+.marca{margin:0;padding:max(20px,env(safe-area-inset-top)) 18px 20px;text-align:center}
+.boleto{display:inline-flex;align-items:stretch;width:min(330px,100%);height:88px;padding:0;border:0;background:var(--ambar);color:#1b1206;cursor:pointer;-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.boleto .nom{flex:1;align-self:center;padding-left:12px;font:500 1.55rem/1.08 var(--titulo);text-transform:uppercase;letter-spacing:.045em}
+.boleto .tal{width:66px;padding-right:9px;border-left:2px dashed;display:grid;place-content:center;font:400 .95rem/1.1 "DIN Condensed","Avenir Next Condensed",sans-serif;text-transform:uppercase}.boleto .tal b{display:block;font-weight:400;font-size:1.8rem;line-height:1}
+.marca:focus-within{outline:3px solid var(--luz);outline-offset:-10px}.boleto:focus{outline:none}.marca:not(:has(:focus-visible)){outline:none}
+.funcion{position:relative}.cartel .her::before{content:"";position:absolute;inset:0 0 auto;height:22%;background:linear-gradient(var(--sala),transparent)}
+.otra{position:absolute;z-index:2;top:14px;right:14px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#1d2022;cursor:pointer}
+.buscando .funcion{display:none}
 .caja{max-width:1240px;margin:auto;padding:0 18px}
 .bus{display:flex;align-items:center;gap:10px;height:50px;padding:0 16px;margin-top:8px;border-radius:25px;background:#1d2022;color:var(--medio)}
 .bus svg{flex:none}.bus input{flex:1;min-width:0;height:100%;border:0;outline:none;background:none;color:var(--luz);font-size:1.05rem;-webkit-appearance:none;appearance:none}.bus input::placeholder{color:#b5b7b3;opacity:1}
@@ -36,7 +41,7 @@ footer{border-top:1px solid #34383a;margin-top:36px;padding-top:14px;font-size:.
 #sala :focus-visible{outline-color:var(--ambar)}
 #sala h2{outline:none}
 .salir{position:fixed;z-index:2;top:max(12px,env(safe-area-inset-top));left:14px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#1d2022;color:#f1f1ee;cursor:pointer;box-shadow:0 0 0 6px #08090a80}
-.her{position:relative}.her img{display:block;width:100%;height:min(74vh,118vw);object-fit:cover}
+.her{position:relative}.her img{display:block;width:100%;height:min(74vh,118vw);object-fit:cover;object-position:50% 22%}
 .her::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#08090ab8 62%,var(--sala))}
 .car{position:absolute;z-index:1;inset:auto 0 0;padding:0 20px 16px;text-align:center}
 .car h2,.tt{font:500 2.8rem/1.12 var(--titulo);text-transform:uppercase;letter-spacing:.3em;margin:0 -.3em 0 0;text-wrap:balance}
@@ -56,10 +61,10 @@ footer{border-top:1px solid #34383a;margin-top:36px;padding-top:14px;font-size:.
 ::view-transition-group(toma){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
 </style><meta name="robots" content="noindex">
-<meta name="theme-color" content="#08090a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Películas">
+<meta name="theme-color" content="#08090a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Permanencia">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icono.svg"><link rel="apple-touch-icon" href="icono.png">
 </head><body>
-<main id="main"><header class="cartel" id="cartel"><h1 class="marca">Mis películas</h1><button type="button" class="otra" id="otra">Otra</button><button type="button" class="her" id="funcion"></button></header><div class="caja"><label class="bus"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+<main id="main"><header class="cartel" id="cartel"><h1 class="marca"><button type="button" class="boleto" id="boleto" aria-label="Permanencia voluntaria, ver todo"><span class="nom">Permanencia voluntaria</span><span class="tal">Admite<b>1</b></span></button></h1><div class="funcion"><button type="button" class="otra" id="otra">Otra</button><button type="button" class="her" id="funcion"></button></div></header><div class="caja"><label class="bus"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
 <input type="search" id="q" aria-label="Busca un actor, alguien del crew o un título" placeholder="Actor, crew o título" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
 <div class="fil" id="fil"></div><div id="mesa" aria-live="polite"></div>
 <footer>Créditos<a href="https://www.themoviedb.org/" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMjczLjQyIDM1LjUyIj48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6dXJsKCNsaW5lYXItZ3JhZGllbnQpO308L3N0eWxlPjxsaW5lYXJHcmFkaWVudCBpZD0ibGluZWFyLWdyYWRpZW50IiB5MT0iMTcuNzYiIHgyPSIyNzMuNDIiIHkyPSIxNy43NiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzkwY2VhMSIvPjxzdG9wIG9mZnNldD0iMC41NiIgc3RvcC1jb2xvcj0iIzNjYmVjOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwYjNlNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjx0aXRsZT5Bc3NldCAzPC90aXRsZT48ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIj48ZyBpZD0iTGF5ZXJfMS0yIiBkYXRhLW5hbWU9IkxheWVyIDEiPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE5MS44NSwzNS4zN2g2My45QTE3LjY3LDE3LjY3LDAsMCwwLDI3My40MiwxNy43aDBBMTcuNjcsMTcuNjcsMCwwLDAsMjU1Ljc1LDBoLTYzLjlBMTcuNjcsMTcuNjcsMCwwLDAsMTc0LjE4LDE3LjdoMEExNy42NywxNy42NywwLDAsMCwxOTEuODUsMzUuMzdaTTEwLjEsMzUuNDJoNy44VjYuOTJIMjhWMEgwdjYuOUgxMC4xWm0yOC4xLDBINDZWOC4yNWguMUw1NS4wNSwzNS40aDZMNzAuMyw4LjI1aC4xVjM1LjRoNy44VjBINjYuNDVsLTguMiwyMy4xaC0uMUw1MCwwSDM4LjJaTTg5LjE0LjEyaDExLjdhMzMuNTYsMzMuNTYsMCwwLDEsOC4wOCwxLDE4LjUyLDE4LjUyLDAsMCwxLDYuNjcsMy4wOCwxNS4wOSwxNS4wOSwwLDAsMSw0LjUzLDUuNTIsMTguNSwxOC41LDAsMCwxLDEuNjcsOC4yNSwxNi45MSwxNi45MSwwLDAsMS0xLjYyLDcuNTgsMTYuMywxNi4zLDAsMCwxLTQuMzgsNS41LDE5LjI0LDE5LjI0LDAsMCwxLTYuMzUsMy4zNywyNC41MywyNC41MywwLDAsMS03LjU1LDEuMTVIODkuMTRabTcuOCwyOC4yaDRhMjEuNjYsMjEuNjYsMCwwLDAsNS0uNTVBMTAuNTgsMTAuNTgsMCwwLDAsMTEwLDI2YTguNzMsOC43MywwLDAsMCwyLjY4LTMuMzUsMTEuOSwxMS45LDAsMCwwLDEtNS4wOCw5Ljg3LDkuODcsMCwwLDAtMS00LjUyLDkuMTcsOS4xNywwLDAsMC0yLjYzLTMuMThBMTEuNjEsMTEuNjEsMCwwLDAsMTA2LjIyLDhhMTcuMDYsMTcuMDYsMCwwLDAtNC42OC0uNjNoLTQuNlpNMTMzLjA5LjEyaDEzLjJhMzIuODcsMzIuODcsMCwwLDEsNC42My4zMywxMi42NiwxMi42NiwwLDAsMSw0LjE3LDEuMyw3Ljk0LDcuOTQsMCwwLDEsMywyLjcyLDguMzQsOC4zNCwwLDAsMSwxLjE1LDQuNjUsNy40OCw3LjQ4LDAsMCwxLTEuNjcsNSw5LjEzLDkuMTMsMCwwLDEtNC40MywyLjgyVjE3YTEwLjI4LDEwLjI4LDAsMCwxLDMuMTgsMSw4LjUxLDguNTEsMCwwLDEsMi40NSwxLjg1LDcuNzksNy43OSwwLDAsMSwxLjU3LDIuNjIsOS4xNiw5LjE2LDAsMCwxLC41NSwzLjIsOC41Miw4LjUyLDAsMCwxLTEuMiw0LjY4LDkuMzIsOS4zMiwwLDAsMS0zLjEsM0ExMy4zOCwxMy4zOCwwLDAsMSwxNTIuMzIsMzVhMjIuNSwyMi41LDAsMCwxLTQuNzMuNWgtMTQuNVptNy44LDE0LjE1aDUuNjVhNy42NSw3LjY1LDAsMCwwLDEuNzgtLjIsNC43OCw0Ljc4LDAsMCwwLDEuNTctLjY1LDMuNDMsMy40MywwLDAsMCwxLjEzLTEuMiwzLjYzLDMuNjMsMCwwLDAsLjQyLTEuOEEzLjMsMy4zLDAsMCwwLDE1MSw4LjZhMy40MiwzLjQyLDAsMCwwLTEuMjMtMS4xM0E2LjA3LDYuMDcsMCwwLDAsMTQ4LDYuOWE5LjksOS45LDAsMCwwLTEuODUtLjE4aC01LjNabTAsMTQuNjVoN2E4LjI3LDguMjcsMCwwLDAsMS44My0uMiw0LjY3LDQuNjcsMCwwLDAsMS42Ny0uNywzLjkzLDMuOTMsMCwwLDAsMS4yMy0xLjMsMy44LDMuOCwwLDAsMCwuNDctMS45NSwzLjE2LDMuMTYsMCwwLDAtLjYyLTIsNCw0LDAsMCwwLTEuNTgtMS4xOCw4LjIzLDguMjMsMCwwLDAtMi0uNTUsMTUuMTIsMTUuMTIsMCwwLDAtMi4wNS0uMTVoLTUuOVoiLz48L2c+PC9nPjwvc3ZnPg==" alt="TMDB" width="139" height="18"></a>Datos, pósters e imágenes de TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer></div></main>
@@ -84,6 +89,7 @@ function cartel(p){fun=p;$("funcion").setAttribute("aria-label","Abrir "+p.titul
 const conFoto=pelis.filter(p=>p.grande||p.foto),hoy=new Date();
 const azarDelDia=(Math.imul(hoy.getFullYear()*372+hoy.getMonth()*31+hoy.getDate(),2654435761)>>>8)%conFoto.length;
 cartel(conFoto[azarDelDia]);
+$("boleto").addEventListener("click",()=>{$("q").value=$("g").value="";est.f="";pinta();scrollTo(0,0)});
 $("otra").addEventListener("click",()=>{const o=conFoto.filter(p=>p!==fun);if(o.length)cartel(o[Math.floor(Math.random()*o.length)])});
 $("funcion").addEventListener("click",()=>abre(fun.id,$("funcion").querySelector("img")));
 const sirve=(t,q)=>{const w=pal(t);return q.every(x=>w.some(y=>y.startsWith(x)))};
