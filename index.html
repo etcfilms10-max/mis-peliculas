@@ -122,14 +122,21 @@ function llena(p){
  <div class="fin"><h3>Tu edición</h3>${p.eds.map(e=>`<div>${esc([e.edicion,e.formato,e.sello,e.nota].filter(Boolean).join(", "))}</div>`).join("")}<a href="${p.enlace||`https://www.imdb.com/title/${p.id}/`}" target="_blank" rel="noopener">Ver en ${p.enlace?"TMDB":"IMDb"}</a></div></div>`;
 }
 const suave=!matchMedia("(prefers-reduced-motion:reduce)").matches&&document.startViewTransition;
-function cambia(desde,hacer,hasta){if(!suave)return hacer();document.querySelectorAll("img[style]").forEach(i=>i.style.viewTransitionName="");const a=desde();if(a)a.style.viewTransitionName="toma";
- const t=document.startViewTransition(()=>{if(a)a.style.viewTransitionName="";hacer();const b=hasta();if(b)b.style.viewTransitionName="toma"});t.ready.catch(()=>{});t.finished.catch(()=>{}).finally(()=>{const b=hasta();if(b)b.style.viewTransitionName=""})}
+function cambia(desde,hacer,hasta){if(!suave)return hacer();const limpia=()=>document.querySelectorAll("img[style]").forEach(i=>i.style.viewTransitionName="");
+ limpia();const a=desde();if(a)a.style.viewTransitionName="toma";enCurso++;
+ const t=document.startViewTransition(()=>{enCurso--;limpia();hacer();const b=hasta();if(b)b.style.viewTransitionName="toma"});
+ t.ready.catch(()=>{});t.finished.catch(()=>{}).then(()=>{if(!enCurso)limpia()})}
 const enMesa=id=>document.querySelector(`#mesa [data-id="${id}"] img`),enSala=()=>S.querySelector(".her img");
 let origen=null;
 // La dirección (#id) manda: así el botón "atrás" del celular cierra la ficha.
-function ruta(){const p=porId.get(location.hash.slice(1));
- if(p){est.ultima=p.id;const i=origen?.isConnected?origen:enMesa(p.id);cambia(()=>i,()=>{llena(p);if(!S.open)S.showModal();S.scrollTop=0;$("st").focus({preventScroll:true});document.documentElement.style.overflow="hidden"},enSala)}
- else if(S.open){const id=est.ultima;cambia(enSala,()=>{S.close();document.documentElement.style.overflow="";if(cambio){cambio=false;pinta();scrollTo(0,0)}},()=>origen?.isConnected&&origen.offsetParent?origen:enMesa(id))}}
+// "ajusta" siempre mira la dirección actual, así que da igual si dos toques se enciman.
+let mostrada=null,enCurso=0;
+function ajusta(){const p=porId.get(location.hash.slice(1));
+ if(p){if(mostrada!==p.id){llena(p);mostrada=p.id}if(!S.open){S.showModal();S.scrollTop=0}$("st").focus({preventScroll:true});document.documentElement.style.overflow="hidden"}
+ else if(S.open){S.close();mostrada=null;document.documentElement.style.overflow="";if(cambio){cambio=false;pinta();scrollTo(0,0)}}}
+function ruta(){const p=porId.get(location.hash.slice(1));if(!p&&!S.open&&!enCurso)return;
+ const mini=()=>origen?.isConnected&&origen.offsetParent?origen:enMesa(p?p.id:mostrada);const m=mini();
+ cambia(()=>S.open?enSala():m,ajusta,()=>S.open?enSala():m?.isConnected?m:null)}
 let dentro=false,cambio=false;
 const cierra=()=>{if(dentro){dentro=false;history.back()}else{history.replaceState(null,"",location.pathname+location.search);ruta()}};
 const abre=(id,img)=>{origen=img;dentro=true;location.hash=id};
