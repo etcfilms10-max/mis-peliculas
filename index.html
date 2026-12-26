@@ -11,15 +11,15 @@ button,input,select{font:inherit;color:inherit}
 main{padding-bottom:max(50px,env(safe-area-inset-bottom))}
 .cartel{position:relative}
 .cartel .her{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;text-align:center}
-.cartel .her img{height:min(62vh,96vw)}
-.marca{margin:0;padding:max(20px,env(safe-area-inset-top)) 18px 20px;text-align:center}
-.boleto{display:inline-flex;align-items:stretch;width:min(330px,100%);height:88px;padding:0;border:0;background:var(--ambar);color:#1b1206;cursor:pointer;-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
-.boleto .nom{flex:1;align-self:center;padding-left:12px;font:500 1.55rem/1.08 var(--titulo);text-transform:uppercase;letter-spacing:.045em}
-.boleto .tal{width:66px;padding-right:9px;border-left:2px dashed;display:grid;place-content:center;font:400 .95rem/1.1 "DIN Condensed","Avenir Next Condensed",sans-serif;text-transform:uppercase}.boleto .tal b{display:block;font-weight:400;font-size:1.8rem;line-height:1}
-.marca:focus-within{outline:3px solid var(--luz);outline-offset:-10px}.boleto:focus{outline:none}.marca:not(:has(:focus-visible)){outline:none}
-.funcion{position:relative}.cartel .her::before{content:"";position:absolute;inset:0 0 auto;height:22%;background:linear-gradient(var(--sala),transparent)}
-.otra{position:absolute;z-index:2;top:14px;right:14px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#1d2022;cursor:pointer}
-.buscando .funcion{display:none}
+.cartel .her img{height:min(68vh,116vw)}
+.marca{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top));left:18px;margin:0;line-height:0}
+.boleto{display:inline-flex;align-items:stretch;width:220px;height:60px;padding:0;border:0;background:var(--ambar);color:#1b1206;cursor:pointer;-webkit-mask:radial-gradient(circle 6px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 6px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.boleto .nom{flex:1;align-self:center;padding-left:8px;font:500 1.06rem/1.08 var(--titulo);text-transform:uppercase;letter-spacing:.045em}
+.boleto .tal{width:46px;padding-right:6px;border-left:1.5px dashed;display:grid;place-content:center;font:400 .75rem/1.1 "DIN Condensed","Avenir Next Condensed",sans-serif;text-transform:uppercase}.boleto .tal b{display:block;font-weight:400;font-size:1.35rem;line-height:1}
+.marca:focus-within{outline:3px solid var(--luz);outline-offset:3px}.boleto:focus{outline:none}.marca:not(:has(:focus-visible)){outline:none}
+.funcion{position:relative}.cartel .her::before{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(#08090a99,transparent)}
+.otra{position:absolute;z-index:2;top:max(22px,calc(env(safe-area-inset-top) + 8px));right:14px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#1d2022;cursor:pointer}
+.buscando .funcion{display:none}.buscando .marca{position:static;padding:max(14px,env(safe-area-inset-top)) 18px 8px}@media(min-width:1276px){.marca{left:calc(50% - 602px)}.otra{right:calc(50% - 602px)}.buscando .marca{padding-left:calc(50% - 602px)}}
 .caja{max-width:1240px;margin:auto;padding:0 18px}
 .bus{display:flex;align-items:center;gap:10px;height:50px;padding:0 16px;margin-top:8px;border-radius:25px;background:#1d2022;color:var(--medio)}
 .bus svg{flex:none}.bus input{flex:1;min-width:0;height:100%;border:0;outline:none;background:none;color:var(--luz);font-size:1.05rem;-webkit-appearance:none;appearance:none}.bus input::placeholder{color:#b5b7b3;opacity:1}
@@ -122,7 +122,7 @@ function llena(p){
  <div class="fin"><h3>Tu edición</h3>${p.eds.map(e=>`<div>${esc([e.edicion,e.formato,e.sello,e.nota].filter(Boolean).join(", "))}</div>`).join("")}<a href="${p.enlace||`https://www.imdb.com/title/${p.id}/`}" target="_blank" rel="noopener">Ver en ${p.enlace?"TMDB":"IMDb"}</a></div></div>`;
 }
 const suave=!matchMedia("(prefers-reduced-motion:reduce)").matches&&document.startViewTransition;
-function cambia(desde,hacer,hasta){if(!suave)return hacer();const a=desde();if(a)a.style.viewTransitionName="toma";
+function cambia(desde,hacer,hasta){if(!suave)return hacer();document.querySelectorAll("img[style]").forEach(i=>i.style.viewTransitionName="");const a=desde();if(a)a.style.viewTransitionName="toma";
  const t=document.startViewTransition(()=>{if(a)a.style.viewTransitionName="";hacer();const b=hasta();if(b)b.style.viewTransitionName="toma"});t.ready.catch(()=>{});t.finished.catch(()=>{}).finally(()=>{const b=hasta();if(b)b.style.viewTransitionName=""})}
 const enMesa=id=>document.querySelector(`#mesa [data-id="${id}"] img`),enSala=()=>S.querySelector(".her img");
 let origen=null;
